@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rikkei Cinema - Quản lý vé đã đặt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin-quanlyvephim.css">
+</head>
+
+<body>
+    <div id="customConfirm" class="modal-overlay">
+        <div id="logout" class="modal-box">
+            <h3>Đăng Xuất</h3>
+            <p>Bạn có chắc chắn muốn rời khỏi phiên đăng nhập này không?</p>
+            <div class="modal-buttons">
+                <button id="btnCancel">Hủy</button>
+                <button id="btnConfirm">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../assets/Container.png" alt="Logo">
+                <span style="color: aliceblue;">Rikkei</span><span><strong>Cinema</strong></span>
+            </div>
+            <nav class="menu">
+                <a href="./admin-quanlyphim.html"><i class="fas fa-film"></i> Quản lý phim</a>
+                <a href="./admin-quanlyvephim.html" class="active"><i class="fas fa-ticket-alt"></i> Quản lý vé</a>
+            </nav>
+            <div class="user-profile">
+                <img src="../assets/Image (1).png" alt="Avatar">
+                <div class="user-info">
+                    <p class="name">Admin Quản lý</p>
+                    <p id="email-admin" class="email">LQTuan@rikkei.edu.vn</p>
+                </div>
+                <div onclick="out()"><i class="fas fa-sign-out-alt logout-icon"></i></div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="header">
+                <h2>Quản lý vé đã đặt</h2>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input id="searchInput" type="text" placeholder="Tìm kiếm mã vé, tên khách...">
+                </div>
+                <div class="notif-icon"><i class="far fa-bell"></i></div>
+            </header>
+            <div class="stats-container">
+                <div onclick="allve()" class="stat-card">
+                    <div class="stat-info">
+                        <p>Tổng vé hôm nay</p>
+                        <h3 id="totalTickets">152</h3>
+                        <span class="trend up">+12% so với hôm qua</span>
+                    </div>
+                    <i class="fas fa-ticket-alt icon-bg"></i>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <p>Doanh thu ngày</p>
+                        <h3 id="totalRevenue">0 đ</h3>
+                        <span class="trend up">+5% so với mục tiêu</span>
+                    </div>
+                    <i class="fas fa-money-bill-wave icon-bg"></i>
+                </div>
+                <div onclick="notPayment()" class="stat-card">
+                    <div class="stat-info">
+                        <p>Vé chờ xác nhận</p>
+                        <h3 id="totalNotRevenue">5</h3>
+                        <span class="trend warning">⚠️ Cần xử lý ngay</span>
+                    </div>
+                    <i class="fas fa-clipboard-list icon-bg"></i>
+                </div>
+            </div>
+
+            <button class="btn-add"><i class="fas fa-plus"></i> Đặt vé</button>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MÃ VÉ</th>
+                            <th>KHÁCH HÀNG</th>
+                            <th>PHIM</th>
+                            <th>SUẤT CHIẾU</th>
+                            <th>GHẾ</th>
+                            <th>TỔNG TIỀN</th>
+                            <th>TRẠNG THÁI</th>
+                            <th>THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableTicket">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination">
+                <span> span kết quả</span>
+                <div class="pages">
+                    <button onclick="lastPage()"><i class="fas fa-chevron-left"></i></button>
+                    <button id="current-page" class="active">1</button>
+                    <span>...</span>
+                    <button id="total-page">10</button>
+                    <button onclick="nextPage()"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <form id="modalAddTicket" class="modal-overlay">
+        <div class="modal-box-custom">
+            <div class="modal-header">
+                <h3>Thêm Mới Đặt Vé</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+    
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Chọn khách hàng</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-users"></i>
+                        <input id="seachNameUser" type="text" placeholder="Tìm kiếm email...">
+                    </div>
+                    <div id="valiName" style="color: red; display: none;">không được để trống</div>
+                </div>
+    
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Chọn phim</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-film"></i>
+                            <select id="selectMovies">
+                            </select>
+                        </div>
+                        <div id="valiMovie" style="color: red; display: none;">không được để trống</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chọn suất chiếu</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                            <select id="selectTime">
+                                <option style="background-color: rgb(45, 40, 40);" value="">Chọn Suất</option>
+                                <option style="background-color: rgb(45, 40, 40);" value="1">10:30</option>
+                                <option style="background-color: rgb(45, 40, 40);" value="2">00:00</option>
+                                <option style="background-color: rgb(45, 40, 40);" value="3">13:30</option>
+                            </select>
+                        </div>
+                        <div id="valiTime" style="color: red; display: none;">không được để trống</div>
+                    </div>
+                </div>
+    
+                <div class="form-group">
+                    <label>Chọn ghế</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-couch"></i>
+                        <input id="seatMovie" type="text">
+                    </div>
+                    <div id="valiSeat" style="color: red; display: none;">không được để trống</div>
+                    <small class="helper-text">Phân cách các ghế bằng dấu phẩy</small>
+                </div>
+    
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phương thức thanh toán</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-money-bill"></i>
+                            <select id="methodPayment">
+                                <option value="1" style="background-color: rgb(45, 40, 40);">Tiền mặt</option>
+                                <option value="2" style="background-color: rgb(45, 40, 40);">Chuyển khoản</option>
+                            </select>
+                            <div id="valiMethod" style="color: red; display: none;">không được để trống</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Trạng thái thanh toán</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-check-circle"></i>
+                            <select id="statusPayment">
+                                <option value="1" style="background-color: rgb(45, 40, 40);">Đã thanh toán</option>
+                                <option value="2" style="background-color: rgb(45, 40, 40);">Chưa thanh toán</option>
+                            </select>
+                            <div id="valiStatus" style="color: red; display: none;">không được để trống</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ticket-form-group">
+                    <label for="adminNote">Ghi chú</label>
+                    <textarea id="adminNote" class="ticket-textarea" placeholder="Nhập ghi chú..."></textarea>
+                </div>
+    
+                <div class="total-summary">
+                    <div class="total-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="total-text">
+                        <p>TỔNG TIỀN DỰ KIẾN</p>
+                        <h2 class="price-display">0 đ</h2>
+                    </div>
+                    <div class="total-detail">
+                        <p><small>Đã bao gồm VAT</small></p>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel" onclick="closeModal()">Hủy</button>
+                <button type="submit" class="btn-submit"><i class="fas fa-check"></i> Xác nhận đặt vé</button>
+            </div>
+        </div>
+    </form>
+    <script src="../js/admin-quanlyvephim.js"></script>
+</body>
+
+</html>

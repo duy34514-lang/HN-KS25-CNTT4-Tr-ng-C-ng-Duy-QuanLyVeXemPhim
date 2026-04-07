@@ -1,0 +1,244 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:'Roboto', sans-serif;
+    background-color: #1a0a0a;
+    /* Màu nền tối hơi đỏ */
+    background-image: radial-gradient(circle, #2c0e0e 0%, #000000 100%);
+    color: white;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #181111;
+    padding: 20px 50px;
+}
+
+.logo-rekkei {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    color: #e50914;
+    margin-right: 10px;
+}
+
+.red-text {
+    color: #e50914;
+}
+
+.nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.btn-header-login {
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+/* Login Card Styles */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 100px);
+}
+
+.login-card {
+    background-color: #121212;
+    width: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+}
+
+.popcorn-img img {
+    width: 100%;
+    height: 60px;
+    object-fit: cover;
+    object-position: 30% 32%;
+    display: block;
+}
+.popcorn-img img.reflect {
+    width: 100%;
+    object-position: 30% 50%;
+    opacity: 0.4;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), transparent);
+}
+
+#login-form-content {
+    padding: 30px;
+    display: block;
+    justify-content: sta;
+    text-align: center;
+}
+#valiEmail,
+#valiPassword {
+    display: none;
+    color: #ff4d4f;
+    font-size: 13px;
+    margin-top: 5px;
+}
+h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.input-group-card {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: #aaa;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: #222;
+    border: 1px solid #444;
+    padding: 12px 15px;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.input-wrapper i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+.custom-input:focus {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 0.25rem rgba(239, 68, 68, 0.25);
+    background-color: #1e293b !important;
+}
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 25px;
+    color: #aaa;
+}
+.forgot-password {
+    color: #aaa;
+    text-decoration: none;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #e50914;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+}
+
+.footer-text {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #aaa;
+}
+.footer-text a {
+    color: #e50914;
+    text-decoration: none;
+}
+/* thông báo */
+.toast-custom {
+    display: flex;
+    align-items: center;
+    background: #1f2937;
+    color: white;
+    padding: 14px 16px;
+    border-radius: 8px;
+    min-width: 300px;
+    max-width: 350px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-left: 4px solid red;
+    animation: slideIn 0.3s ease;
+}
+
+.toast-icon {
+    color: red;
+    font-size: 18px;
+    margin-right: 12px;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.toast-message {
+    font-size: 14px;
+    color: #d1d5db;
+}
+
+.toast-close {
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #9ca3af;
+}
+
+.toast-close:hover {
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

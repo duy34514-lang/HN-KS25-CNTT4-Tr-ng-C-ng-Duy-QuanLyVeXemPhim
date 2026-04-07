@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RikkeiEdu Cinema</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <header id="header-gg" class="header">
+        <div class="logo-rikkei">
+            <span class="logo-icon"><img src="../assets/Container.png" alt=""></span>
+            <span class="logo-text">Rikkei <span class="red-text">Cinema</span></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#header-gg">Trang Chủ</a>
+            <a href="#">Phim</a>
+            <a href="#">Rạp chiếu</a>
+        </nav>
+        <div id="menu-nav" style="display: none; color: aliceblue;"><i class="fa-solid fa-bars"></i></div>
+        <button onclick="getOutIn()" id="out-in" class="btn-header-login">Đăng Nhập/Đăng ký</button>
+    </header>
+
+    <div id="customConfirm" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title">Đăng xuất</h3>
+            <p id="modal-content">Bạn có chắc chắn muốn rời khỏi phiên đăng nhập này không?</p>
+            <div class="modal-buttons">
+                <button id="btnCancel">Hủy</button>
+                <button id="btnConfirm">Đồng ý</button>
+            </div>
+        </div>
+    </div>
+
+    <section id="movieHot" class="hero">
+    </section>
+
+    <section class="movies container">
+        <div class="section-header">
+            <h2>Phim HOT</h2>
+            <a href="#" class="view-all">Xem tất cả <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="movie-grid">
+        </div>
+    </section>
+
+    <section class="offers container">
+        <div class="section-title">
+            <h2>Ưu đãi đặc biệt</h2>
+            <p>Khám phá các chương trình khuyến mãi và ưu đãi hấp dẫn dành riêng cho bạn.</p>
+        </div>
+        <div class="offer-grid">
+            <div class="offer-card">
+                <i class="fa-solid fa-graduation-cap icon"></i>
+                <h4>Giảm 20% cho sinh viên</h4>
+                <p>Áp dụng cho tất cả các suất chiếu 2D từ thứ 2 đến thứ 5 hàng tuần khi mang theo thẻ sinh viên.</p>
+                <a href="#">Xem chi tiết</a>
+            </div>
+            <div class="offer-card">
+                <i class="fa-solid fa-popcorn icon"><img src="../assets/Icon (2).png" alt=""></i>
+                <h4>Combo Bắp Nước Tiết Kiệm</h4>
+                <p>Tiết kiệm đến 30% khi mua vé online kèm combo bắp nước Sweet Combo.</p>
+                <a href="#">Xem chi tiết</a>
+            </div>
+            <div class="offer-card">
+                <i class="fa-solid fa-id-card icon"></i>
+                <h4>Thẻ Thành Viên VIP</h4>
+                <p>Tích điểm đổi quà, miễn phí nâng cấp bắp nước và vé mời xem phim định kỳ.</p>
+                <a href="#">Xem chi tiết</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us container">
+        <div class="section-title">
+            <h2>Tại sao chọn RikkeiEdu?</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <i class="fa-solid fa-film"></i>
+                <h5>Trải nghiệm đỉnh cao</h5>
+                <p>Hệ thống âm thanh Dolby Atmos và màn hình IMAX sống động.</p>
+            </div>
+            <div class="why-card">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <h5>Giá vé hợp lý</h5>
+                <p>Cam kết giá tốt nhất cho học sinh, sinh viên.</p>
+            </div>
+            <div class="why-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h5>Đặt vé nhanh chóng</h5>
+                <p>Hệ thống đặt vé online tiện lợi, an toàn.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer container">
+        <div class="footer-content">
+            <div class="footer-text">
+                <h3>Đăng ký thành viên CineEdu</h3>
+                <p>Nhận ưu đãi vé xem phim và bắp nước hàng tuần.</p>
+            </div>
+            <form class="subscribe-form">
+                <input id="email-subscribe" type="text" placeholder="Email của bạn">
+                <button type="submit">Đăng ký</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-top">
+                <ul class="footer-links">
+                    <li><a href="#">Liên hệ</a></li>
+                    <li><a href="#">Điều khoản</a></li>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Về chúng tôi</a></li>
+                </ul>
+                <div class="footer-socials">
+                    <a href="facebook.com"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+    
+            <hr class="footer-divider">
+    
+            <div class="footer-bottom">
+                <p>© 2026 RikkeiEdu. Tất cả quyền được bảo mật .</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="ticketModalOverlay" class="ticket-overlay">
+        <form id="book-ticket" action="">
+            <div class="ticket-modal-container">
+                <div class="ticket-header">
+                    <h2 class="ticket-title">Đặt Vé</h2>
+                    <span class="ticket-close-x" id="closeTicketModal">&times;</span>
+                </div>
+            
+                <div class="ticket-body"> 
+                    <div class="ticket-form-group">
+                        <div class="ticket-input-wrapper phone-wrapper">
+                            <i class="fa-solid fa-phone"></i>
+                            <input type="text" id="phoneNumber" placeholder="Nhập số điện thoại (VD: 0987xxxxxx)">
+                        </div>
+                        <small class="ticket-error" id="phoneError"></small>
+                        <small class="ticket-helper">
+                            Số điện thoại gồm 10 chữ số, bắt đầu bằng 0
+                        </small>
+                        <label>Chọn ghế</label>
+                        <div class="seat-map">
+                            <div class="seat-container">
+                                <table class="seat-table">
+                                    <tbody>
+                                        <tr>
+                                            <th style="text-align: center" colspan="14">Màn Hình Chiếu</th>
+                                        </tr>
+                                        <tr id="seatRowOne">
+                                        </tr>
+                                        <tr id="seatRowTwo">
+                                            <td class="seat">D1</td>
+                                            <td class="seat">D2</td>
+                                            <td class="seat">D3</td>
+                                            <td class="seat">D4</td>
+                                            <td class="seat">D7</td>
+                                            <td class="seat">D6</td>
+                                            <td class="seat">D7</td>
+                                            <td class="seat">D8</td>
+                                            <td class="seat">D9</td>
+                                            <td class="seat">D10</td>
+                                            <td class="seat">D11</td>
+                                            <td class="seat">D12</td>
+                                            <td class="seat">D13</td>
+                                            <td class="seat">D14</td>
+                                        </tr>
+                                        <tr id="seatRowThree">
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="ticket-input-wrapper">
+                            <i class="fa-solid fa-couch"></i>
+                            <input type="text" placeholder="Ex: A1, A2">
+                        </div>
+                        <small class="ticket-helper">Phân cách các ghế bằng dấu phẩy</small>
+                    </div>
+            
+                    <div class="ticket-grid-row">
+                        <div class="ticket-form-group">
+                            <label>Phương thức thanh toán</label>
+                            <div class="ticket-input-wrapper">
+                                <i class="fa-solid fa-wallet"></i>
+                                <select>
+                                    <option style="color: black;" value="1">Tiền mặt</option>
+                                    <option style="color: black;" value="2">Chuyển khoản</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="ticket-form-group">
+                            <label>Trạng thái thanh toán</label>
+                            <div class="ticket-input-wrapper">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <select>
+                                    <option>Chưa thanh toán</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ticket-form-group">
+                        <label for="adminNote">Ghi chú</label>
+                        <textarea id="adminNote" class="ticket-textarea" placeholder="Nhập ghi chú..."></textarea>
+                    </div>
+            
+                    <div class="ticket-summary-box">
+                        <div class="ticket-summary-icon">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <div class="ticket-summary-info">
+                            <span class="ticket-label">TỔNG TIỀN DỰ KIẾN</span>
+                            <div class="ticket-price-large">0 đ</div>
+                        </div>
+                        <div class="ticket-summary-details">
+                            <span>Đã bao gồm VAT</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="ticket-footer">
+                    <button class="ticket-btn-link" id="cancelTicket">Hủy</button>
+                    <button type="submit" class="ticket-btn-primary">✓ Xác nhận đặt vé</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="../js/index.js"></script>
+</body>
+
+</html>

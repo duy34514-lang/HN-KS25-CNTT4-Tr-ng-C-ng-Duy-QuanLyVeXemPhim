@@ -1,0 +1,652 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+:root {
+    --bg-dark: #120d0c;
+    --sidebar-bg: #1a1110;
+    --card-bg: #1e1514;
+    --text-main: #ffffff;
+    --text-sub: #a0a0a0;
+    --primary-red: #e50914;
+    --border-color: #2d2422;
+}
+/* logout */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    /* Làm tối nền hơn để nổi bật modal */
+    backdrop-filter: blur(4px);
+    /* Hiệu ứng làm mờ nền phía sau (rất sang) */
+    z-index: 9999;
+    justify-content: center;
+    /* Căn giữa ngang */
+    align-items: center;
+    /* Căn giữa dọc */
+}
+
+.modal-box {
+    background: #1a1414;
+    /* Đổi thành màu tối để hợp với Admin */
+    color: white;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    /* Độ rộng tối đa cho modal logout */
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+
+    /* Không dùng absolute nữa, Flexbox của cha sẽ tự căn giữa */
+    position: relative;
+    text-align: center;
+    animation: modalPopUp 0.3s ease-out;
+}
+#logout {
+    position: absolute;
+    top: 30%;
+    left: 37%;
+}
+/* Hiệu ứng trồi lên khi xuất hiện */
+@keyframes fadeIn {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-box h3 {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.5rem;
+}
+
+.modal-box p {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Container chứa nút */
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Style chung cho nút */
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    /* Cho 2 nút bằng nhau */
+}
+
+#btnCancel {
+    background: #f0f0f0;
+    color: #333;
+}
+
+#btnCancel:hover {
+    background: #e0e0e0;
+}
+
+#btnConfirm {
+    background: #e50914;
+    /* Màu đỏ thương hiệu bạn chọn */
+    color: white;
+}
+
+#btnConfirm:hover {
+    background: #b20710;
+    transform: translateY(-2px);
+    /* Nhấc nhẹ khi hover */
+}
+/* Container bao ngoài cùng */
+.dm-overlay {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 10, 12, 0.85);
+    /* Làm nền tối đậm hơn */
+    backdrop-filter: blur(6px);
+    z-index: 10000;
+    /* Ưu tiên cao hơn modal cũ */
+    justify-content: center;
+    align-items: center;
+}
+/* Hộp thoại chính */
+.dm-box {
+    background: #1a202c;
+    /* Màu Dark UI chuẩn */
+    color: #ffffff;
+    padding: 32px;
+    width: 90%;
+    max-width: 420px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: dm-slideUp 0.3s ease-out;
+    margin-top: 12%;
+    margin-left: 37%;
+}
+
+/* Biểu tượng tam giác cảnh báo */
+.dm-warning-circle {
+    width: 64px;
+    height: 64px;
+    background: rgba(239, 68, 68, 0.1);
+    /* Màu đỏ nhạt */
+    color: #ef4444;
+    /* Màu đỏ cảnh báo */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+/* Tiêu đề */
+.dm-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: #f8fafc;
+}
+
+/* Nội dung thông báo */
+.dm-message {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.dm-message strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* Nhóm nút bấm */
+.dm-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Base style cho button */
+.dm-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    flex: 1;
+}
+
+/* Nút Hủy */
+.dm-btn-secondary {
+    background: #334155;
+    color: #e2e8f0;
+}
+
+.dm-btn-secondary:hover {
+    background: #475569;
+}
+
+/* Nút Xóa Ngay */
+.dm-btn-danger {
+    background: #e11d48;
+    /* Màu đỏ đậm chuẩn xác thực */
+    color: white;
+}
+
+.dm-btn-danger:hover {
+    background: #be123c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes dm-slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* main */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    position: fixed;
+    z-index: 100;
+    flex-direction: column;
+    padding: 20px 0;
+}
+
+.logo {
+    padding: 0 20px 30px;
+    font-size: 1.2rem;
+    color: var(--primary-red);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 20px;
+    color: var(--text-sub);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu a.active {
+    background-color: rgba(229, 9, 20, 0.1);
+    color: var(--primary-red);
+    border-right: 3px solid var(--primary-red);
+}
+
+.user-profile {
+    margin-top: 190%;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-profile img {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+.user-info .name {
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.user-info .email {
+    font-size: 0.75rem;
+    color: var(--text-sub);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 30px;
+    margin-left: 240px;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.title-section h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.title-section p {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+}
+
+.action-section {
+    display: flex;
+    gap: 15px;
+}
+
+.search-box {
+    background: #251c1b;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    background: none;
+    border: none;
+    color: white;
+    outline: none;
+}
+
+.btn-add {
+    background-color: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Tabs */
+.filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    background: #251c1b;
+    border: 1px solid var(--border-color);
+    color: var(--text-sub);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #3d2e2c;
+    color: white;
+}
+
+.seach-page {
+    width: 60px;
+    border-radius: 4px;
+}
+.seach-page input {
+    width: 35px;
+}
+
+/* Table */
+.table-container {
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    padding: 15px 20px;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    border-bottom: 1px solid var(--border-color);
+}
+
+td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+/* Tối ưu cột chứa ảnh bìa */
+td:first-child {
+    width: 80px;
+    /* Cố định độ rộng cột đầu tiên */
+}
+
+.poster {
+    width: 45px;
+    /* Chiều rộng cố định */
+    height: 65px;
+    /* Chiều cao cố định (tỉ lệ chuẩn poster phim) */
+    border-radius: 6px;
+    /* Bo góc nhẹ cho hiện đại */
+    object-fit: cover;
+    /* QUAN TRỌNG: Giúp ảnh không bị méo khi sai tỉ lệ */
+    object-position: center;
+    display: block;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    /* Tạo độ nổi cho ảnh trên nền tối */
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease;
+    /* Hiệu ứng nhẹ khi hover */
+}
+
+.poster:hover {
+    transform: scale(1.1);
+    /* Phóng lớn nhẹ khi di chuột vào */
+}
+
+.movie-name {
+    font-weight: bold;
+}
+
+.sub-name {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+}
+
+.tag {
+    background: #2d2422;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-right: 5px;
+}
+
+.status {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.status.showing {
+    background: rgba(46, 125, 50, 0.2);
+    color: #81c784;
+}
+
+.status.coming {
+    background: rgba(255, 152, 0, 0.2);
+    color: #ffb74d;
+}
+
+.actions {
+    color: var(--text-sub);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.actions i {
+    margin-right: 10px;
+}
+#addMovieModal .modal-box {
+    max-width: 800px;
+    /* Rộng hơn để chứa form thêm phim */
+    text-align: left;
+    /* Căn lề trái cho form */
+}
+/* Pagination */
+.pagination-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    color: var(--text-sub);
+}
+
+.pagination {
+    display: flex;
+    gap: 5px;
+}
+
+.pagination button {
+    background: #251c1b;
+    border: 1px solid var(--border-color);
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pagination button.active {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+}
+
+/* Đảm bảo modal overlay phủ kín và căn giữa */
+.modal-overlay {
+    display: none;
+    /* Sẽ được đổi thành flex bằng JS */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    /* Nền tối sang trọng */
+    backdrop-filter: blur(5px);
+    /* Làm mờ hậu cảnh */
+    z-index: 9999;
+
+    /* Hai dòng quan trọng nhất để căn giữa */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Khi có class active hoặc khi dùng JS đổi sang flex */
+/* .modal-overlay[style*="display: block"],
+.modal-overlay[style*="display: flex"] {
+    display: flex !important;
+}
+
+.modal-box {
+    animation: fadeIn 0.3s ease;
+} */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+#formAddMovie {
+    max-height: 500px;
+    /* Hoặc dùng 70vh để tự thích ứng với màn hình */
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Chặn cuộn ngang không cần thiết */
+    padding-right: 15px;
+    /* Tạo khoảng trống cho thanh cuộn */
+}
+
+/* Tùy chỉnh thanh cuộn cho đẹp hơn (nếu muốn) */
+#formAddMovie::-webkit-scrollbar {
+    width: 6px;
+}
+
+#formAddMovie::-webkit-scrollbar-track {
+    background: #251c1b;
+}
+
+#formAddMovie::-webkit-scrollbar-thumb {
+    background: #e50914;
+    border-radius: 10px;
+}
+/* thông báo */
+.toast-custom {
+    display: flex;
+    align-items: center;
+    background: #1f2937;
+    color: white;
+    padding: 14px 16px;
+    border-radius: 8px;
+    min-width: 300px;
+    max-width: 350px;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border-left: 4px solid red;
+    animation: slideIn 0.3s ease;
+}
+
+.toast-icon {
+    color: red;
+    font-size: 18px;
+    margin-right: 12px;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.toast-message {
+    font-size: 14px;
+    color: #d1d5db;
+}
+
+.toast-close {
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #9ca3af;
+}
+
+.toast-close:hover {
+    color: white;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
